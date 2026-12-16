@@ -128,6 +128,27 @@ window.PROJECTS = [
         ]
       },
       {
+        title: "Renders",
+        images: [
+          { src: "render-classroom.jpg", caption: "Classroom" },
+          { src: "render-pool-table.jpg", caption: "Pool table" },
+          { src: "render-roof-terrace.jpg", caption: "Roof terrace" },
+          { src: "render-restaurant.jpg", caption: "Restaurant" }
+        ]
+      },
+      {
+        title: "Final model",
+        images: [
+          { src: "model-west-cut.jpg", caption: "West-facing cut", wide: true },
+          { src: "model-east-cut.jpg", caption: "East-facing cut", wide: true },
+          { src: "model-south.jpg", caption: "South face" },
+          { src: "model-north.jpg", caption: "North face" },
+          { src: "model-north-persp.jpg", caption: "North perspective" },
+          { src: "model-south-persp.jpg", caption: "South perspective" },
+          { src: "model-catalogue.jpg", caption: "Model catalogue", wide: true }
+        ]
+      },
+      {
         title: "Technical design",
         description: [
           "Structure, construction and end of life, from the Project Book. To keep carbon low and the parts buildable on site, a lattice roof of dowel-jointed timber joists is carried by compressed earth block walls and high-tension cables. Only the concrete core sits on deep piles, made from reclaimed telephone poles; the large floor slab is floated.",
@@ -166,27 +187,6 @@ window.PROJECTS = [
           { src: "env-maintenance.jpg", caption: "Components that need ongoing maintenance, carried out by the programme's own workshop" },
           { src: "env-water.jpg", caption: "Rainwater collected from the roof, held in water butts and redistributed to the allotments", wide: true },
           { src: "env-carbon.jpg", caption: "Whole-life carbon: 250.5 kgCO₂e/m² embodied, net negative after 14 years; lifespan and maintenance of each component", wide: true }
-        ]
-      },
-      {
-        title: "Renders",
-        images: [
-          { src: "render-classroom.jpg", caption: "Classroom" },
-          { src: "render-pool-table.jpg", caption: "Pool table" },
-          { src: "render-roof-terrace.jpg", caption: "Roof terrace" },
-          { src: "render-restaurant.jpg", caption: "Restaurant" }
-        ]
-      },
-      {
-        title: "Final model",
-        images: [
-          { src: "model-west-cut.jpg", caption: "West-facing cut", wide: true },
-          { src: "model-east-cut.jpg", caption: "East-facing cut", wide: true },
-          { src: "model-south.jpg", caption: "South face" },
-          { src: "model-north.jpg", caption: "North face" },
-          { src: "model-north-persp.jpg", caption: "North perspective" },
-          { src: "model-south-persp.jpg", caption: "South perspective" },
-          { src: "model-catalogue.jpg", caption: "Model catalogue", wide: true }
         ]
       },
       {
