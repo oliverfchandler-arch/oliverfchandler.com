@@ -47,7 +47,7 @@
 
   document.querySelectorAll("[data-nav]").forEach((a) => {
     const target = a.dataset.nav;
-    if (target === page || (page === "project" && target === "work")) {
+    if (target === page || (page === "project" && target === "projects")) {
       a.setAttribute("aria-current", "page");
     }
   });
@@ -98,7 +98,7 @@
         <section class="notfound">
           <p class="mono label">Error 404</p>
           <h1>Project not found</h1>
-          <p><a class="textlink" href="index.html">Back to all work</a></p>
+          <p><a class="textlink" href="projects.html">Back to all projects</a></p>
         </section>`;
       return;
     }
@@ -189,7 +189,7 @@
 
     main.innerHTML = `
       <nav class="crumbs mono" aria-label="Breadcrumb">
-        <a href="index.html">Work</a><span aria-hidden="true">/</span><span>Sheet ${pad(index + 1)} of ${pad(total)}</span>
+        <a href="projects.html">Projects</a><span aria-hidden="true">/</span><span>Sheet ${pad(index + 1)} of ${pad(total)}</span>
       </nav>
 
       <header class="phead">
@@ -388,6 +388,18 @@
 
   /* ---------- Contact ---------- */
 
+  /* ---------- About ---------- */
+
+  function renderAbout() {
+    // Empty for now: write the text in js/config.js (about) when ready.
+    const el = document.querySelector("[data-about]");
+    if (!el) return;
+    const paras = [].concat(SITE.about || []).filter(Boolean);
+    el.innerHTML = paras.length
+      ? paras.map((para) => `<p>${esc(para)}</p>`).join("")
+      : `<p>${todo("Add your About text in js/config.js")}</p>`;
+  }
+
   function renderContact() {
     const emailEl = document.querySelector("[data-email]");
     if (emailEl) {
@@ -457,7 +469,8 @@
 
   /* ---------- go ---------- */
 
-  if (page === "work") renderWork();
+  if (page === "projects") renderWork();
+  else if (page === "about") renderAbout();
   else if (page === "project") renderProject();
   else if (page === "contact") renderContact();
 })();

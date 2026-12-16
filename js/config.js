@@ -12,6 +12,9 @@ window.SITE = {
   intro: "",
 
   // Public email shown on the Contact page.
+  // About page text, one string per paragraph. Empty for now.
+  about: [],
+
   email: "oliverfchandler@icloud.com",
 
   // Social links for the Contact page, for example:

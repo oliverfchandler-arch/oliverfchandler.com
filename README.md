@@ -6,7 +6,8 @@ To preview, open `index.html` in a browser. Nothing needs installing.
 
 | To change | Edit |
 |---|---|
-| Intro line, email, social links, contact form | `js/config.js` |
+| About text, email, social links, contact form | `js/config.js` |
+| Pages | `index.html` (home: name and links), `projects.html`, `project.html` (every project), `about.html`, `contact.html` |
 | Projects, their text, captions and image order | `js/projects.js` |
 | Project images | `images/<project-slug>/` (for example `images/activated-thresholds/cover.jpg`) |
 | Look and layout | `css/style.css` |
