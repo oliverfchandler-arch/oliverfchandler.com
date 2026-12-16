@@ -1,0 +1,463 @@
+(function () {
+  "use strict";
+
+  const SITE = window.SITE || {};
+  const PROJECTS = window.PROJECTS || [];
+  const page = document.body.dataset.page;
+
+  /* ---------- helpers ---------- */
+
+  const esc = (s) =>
+    String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  const pad = (n) => String(n).padStart(2, "0");
+  const imgPath = (p, file) => `images/${p.slug}/${file}`;
+  const projectUrl = (p) => `project.html?p=${encodeURIComponent(p.slug)}`;
+
+  // Red "markup" note for content that hasn't been filled in yet. Only shown in
+  // the local preview (localhost or an opened file), never on the public site.
+  const PREVIEW = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
+  const todo = (text) => (PREVIEW ? `<span class="todo">${esc(text)}</span>` : "");
+  const orTodo = (value, text) => (value ? esc(value) : todo(text));
+
+  // Known sizes (js/image-sizes.js) let the browser reserve space before an image loads.
+  const SIZES = window.IMAGE_SIZES || {};
+  function image(src, alt, label) {
+    const size = SIZES[src.replace(/^images\//, "")];
+    const dims = size ? ` width="${size[0]}" height="${size[1]}"` : "";
+    return `<img src="${esc(src)}" alt="${esc(alt)}"${dims} loading="lazy" decoding="async" data-label="${esc(label)}">`;
+  }
+
+  // Swap any image that fails to load for a hatched placeholder showing the expected path.
+  function armPlaceholders(root) {
+    root.querySelectorAll("img[data-label]").forEach((img) => {
+      const swap = () => {
+        const ph = document.createElement("div");
+        ph.className = "ph";
+        ph.innerHTML = `<span>${esc(img.dataset.label)}</span><code>${esc(img.getAttribute("src"))}</code>`;
+        img.replaceWith(ph);
+      };
+      if (img.complete && img.naturalWidth === 0) swap();
+      else img.addEventListener("error", swap, { once: true });
+    });
+  }
+
+  /* ---------- shared: nav, footer ---------- */
+
+  document.querySelectorAll("[data-nav]").forEach((a) => {
+    const target = a.dataset.nav;
+    if (target === page || (page === "project" && target === "work")) {
+      a.setAttribute("aria-current", "page");
+    }
+  });
+  document.querySelectorAll("[data-site-name]").forEach((el) => (el.textContent = SITE.name || ""));
+  document.querySelectorAll("[data-affiliation]").forEach((el) => (el.textContent = SITE.affiliation || ""));
+  document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+  /* ---------- Work (home) ---------- */
+
+  function renderWork() {
+    const intro = document.querySelector("[data-intro]");
+    if (intro) intro.innerHTML = orTodo(SITE.intro, "Add a one-line introduction in js/config.js");
+    // On the public site, leave out an introduction that hasn't been written yet.
+    if (intro && !SITE.intro && !PREVIEW) intro.closest("section").hidden = true;
+
+    const count = document.querySelector("[data-count]");
+    if (count) count.textContent = `${pad(PROJECTS.length)} projects`;
+
+    const grid = document.getElementById("work-grid");
+    grid.innerHTML = PROJECTS.map((p, i) => {
+      const details = [p.type, p.location].filter(Boolean).join(" · ");
+      return `
+        <a class="card" href="${projectUrl(p)}">
+          <div class="card-head mono">
+            <span>${pad(i + 1)}</span>
+            <span>${p.year ? esc(p.year) : "—"}</span>
+          </div>
+          <div class="card-img">${image(imgPath(p, p.cover), `${p.title}: cover image`, "Cover image")}</div>
+          <div class="card-foot">
+            <h2>${esc(p.title)}</h2>
+            <p class="mono">${details ? esc(details) : "&nbsp;"}</p>
+          </div>
+        </a>`;
+    }).join("");
+    armPlaceholders(grid);
+  }
+
+  /* ---------- Project page ---------- */
+
+  function renderProject() {
+    const main = document.getElementById("project");
+    const slug = new URLSearchParams(location.search).get("p");
+    const index = PROJECTS.findIndex((p) => p.slug === slug);
+
+    if (index < 0) {
+      document.title = `Project not found · ${SITE.name}`;
+      main.innerHTML = `
+        <section class="notfound">
+          <p class="mono label">Error 404</p>
+          <h1>Project not found</h1>
+          <p><a class="textlink" href="index.html">Back to all work</a></p>
+        </section>`;
+      return;
+    }
+
+    const p = PROJECTS[index];
+    const total = PROJECTS.length;
+    const prev = PROJECTS[(index - 1 + total) % total];
+    const next = PROJECTS[(index + 1) % total];
+    document.title = `${p.title} · ${SITE.name}`;
+
+    const meta = [
+      ["Year", p.year],
+      ["Location", p.location],
+      ["Type", p.type],
+      ["Stage", p.stage],
+      ["Collaborators", p.collaborators],
+      ["Tools", p.tools]
+    ];
+    // Year, location and type are always expected; the rest only show when filled in.
+    const required = ["Year", "Location", "Type"];
+    const metaRows = meta
+      .filter(([k, v]) => v || required.includes(k))
+      .map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${orTodo(v, `Add ${k.toLowerCase()}`)}</dd></div>`)
+      .join("");
+
+    const description = p.description && p.description.length
+      ? p.description.map((para) => `<p>${esc(para)}</p>`).join("")
+      : `<p>${todo("Add a project description in js/projects.js")}</p>`;
+
+    // Contents: one link per section, so visitors can skip straight to it.
+    const contents = (p.sections || []).length ? `
+          <nav class="contents" aria-label="Contents">
+            <p class="contents-label mono">Contents</p>
+            <ol>${p.sections.map((s, si) => {
+              const letter = String.fromCharCode(65 + si);
+              const n = s.images.length;
+              return `
+              <li><a href="#section-${letter}">
+                <span class="psection-letter mono">${letter}</span>
+                <span class="contents-title">${esc(s.title)}</span>
+                <span class="contents-count mono">${pad(n)}</span>
+              </a></li>`;
+            }).join("")}
+            </ol>
+          </nav>` : "";
+
+    // Each section: a key on the left (title, description, numbered captions)
+    // that stays in view while the figures on the right scroll past.
+    const sections = (p.sections || []).map((s, si) => {
+      const letter = String.fromCharCode(65 + si);
+      const figId = (j) => `fig-${letter}-${pad(j + 1)}`;
+      const figs = s.images.map((im, j) => {
+        const fig = `${letter}.${pad(j + 1)}`;
+        const caption = im.caption || "";
+        return `
+          <figure class="fig${im.wide ? " wide" : ""}" id="${figId(j)}">
+            <div class="fig-frame">
+              <span class="fig-tag mono" aria-hidden="true">${fig}</span>
+              ${image(imgPath(p, im.src), caption || `${p.title}, figure ${fig}`, caption || `Fig. ${fig}`)}
+            </div>
+            <figcaption><span class="mono">${fig}</span> ${caption ? esc(caption) : todo("Add caption")}</figcaption>
+          </figure>`;
+      }).join("");
+      const keyItems = s.images.map((im, j) => `
+            <li><a href="#${figId(j)}" data-fig="${figId(j)}">
+              <span class="key-num mono">${letter}.${pad(j + 1)}</span>
+              <span class="key-cap">${im.caption ? esc(im.caption) : todo("Add caption")}</span>
+            </a></li>`).join("");
+      const desc = []
+        .concat(s.description || [])
+        .map((para) => `<p>${esc(para)}</p>`).join("");
+      return `
+        <section class="psection" id="section-${letter}" aria-labelledby="sec-${letter}">
+          <aside class="key">
+            <div class="key-inner">
+              <header class="key-head">
+                <span class="psection-letter mono">${letter}</span>
+                <h2 id="sec-${letter}">${esc(s.title)}</h2>
+              </header>
+              ${desc ? `<div class="key-desc">${desc}</div>` : ""}
+              <p class="key-label mono">Key · ${pad(s.images.length)} ${s.images.length === 1 ? "figure" : "figures"}</p>
+              <ol class="key-list">${keyItems}</ol>
+            </div>
+          </aside>
+          <div class="gallery">${figs}</div>
+        </section>`;
+    }).join("");
+
+    main.innerHTML = `
+      <nav class="crumbs mono" aria-label="Breadcrumb">
+        <a href="index.html">Work</a><span aria-hidden="true">/</span><span>Sheet ${pad(index + 1)} of ${pad(total)}</span>
+      </nav>
+
+      <header class="phead">
+        <h1>${esc(p.title)}</h1>
+        <p class="psub">${orTodo(p.subtitle, "Add a subtitle")}</p>
+      </header>
+
+      <div class="pinfo">
+        <div class="pside">
+          <dl class="meta">${metaRows}</dl>
+          ${contents}
+        </div>
+        <div class="pdesc">${description}</div>
+      </div>
+
+      <figure class="fig wide cover">
+        <div class="fig-frame">${image(imgPath(p, p.cover), `${p.title}: cover image`, "Cover image")}</div>
+      </figure>
+
+      ${sections}
+
+      <nav class="pager" aria-label="More projects">
+        <a class="pager-link" href="${projectUrl(prev)}">
+          <span class="mono muted">← Previous</span><span class="pager-title">${esc(prev.title)}</span>
+        </a>
+        <a class="pager-link next" href="${projectUrl(next)}">
+          <span class="mono muted">Next →</span><span class="pager-title">${esc(next.title)}</span>
+        </a>
+      </nav>`;
+
+    armPlaceholders(main);
+    setupLightbox(main);
+    setupKeys(main);
+
+    // The page is built after load, so jump to a linked section ourselves.
+    if (location.hash) {
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) target.scrollIntoView({ behavior: "instant" });
+    }
+  }
+
+  /* ---------- Section keys: highlight the figure in view ---------- */
+
+  function setupKeys(root) {
+    const links = new Map();
+    root.querySelectorAll(".key-list a[data-fig]").forEach((a) => links.set(a.dataset.fig, a));
+    if (!links.size) return;
+
+    // Hovering a key entry marks its figure, and the other way round.
+    const mark = (id, on) => {
+      const fig = document.getElementById(id);
+      if (fig) fig.classList.toggle("is-hover", on);
+      const a = links.get(id);
+      if (a) a.classList.toggle("is-hover", on);
+    };
+    links.forEach((a, id) => {
+      a.addEventListener("mouseenter", () => mark(id, true));
+      a.addEventListener("mouseleave", () => mark(id, false));
+      const fig = document.getElementById(id);
+      if (fig) {
+        fig.addEventListener("mouseenter", () => mark(id, true));
+        fig.addEventListener("mouseleave", () => mark(id, false));
+      }
+    });
+
+    // The current figure is the one under a line 40% of the way down the
+    // screen (or, between figures, the last one above it in that section).
+    const figs = Array.from(links.keys()).map((id) => document.getElementById(id)).filter(Boolean);
+    let last = null;
+    const update = () => {
+      const line = window.innerHeight * 0.4;
+      let best = null, bestTop = -Infinity;
+      for (const fig of figs) {
+        const r = fig.getBoundingClientRect();
+        if (r.top > line) continue;
+        const sec = fig.closest(".psection").getBoundingClientRect();
+        if (sec.bottom < line) continue;       // that section has finished
+        // Lowest row wins; within a row (same top) the left-hand figure wins.
+        if (r.top > bestTop + 2) { best = fig.id; bestTop = r.top; }
+      }
+      if (best === last) return;
+      last = best;
+      links.forEach((a, id) => {
+        const on = id === best;
+        a.classList.toggle("is-current", on);
+        if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        // Keep the current entry visible inside a long key.
+        if (on) {
+          const box = a.closest(".key-inner");
+          if (box && box.scrollHeight > box.clientHeight) {
+            const r = a.getBoundingClientRect(), b = box.getBoundingClientRect();
+            if (r.top < b.top || r.bottom > b.bottom) box.scrollTop += r.top - b.top - b.height / 3;
+          }
+        }
+      });
+    };
+    let queued = false;
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; update(); });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    // Images loading in shifts the layout, so re-check as they arrive.
+    figs.forEach((f) => f.querySelector("img") && f.querySelector("img").addEventListener("load", onScroll, { once: true }));
+    update();
+  }
+
+  /* ---------- Lightbox ---------- */
+
+  function setupLightbox(root) {
+    const lb = document.createElement("div");
+    lb.className = "lb";
+    lb.hidden = true;
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.setAttribute("aria-label", "Image viewer");
+    lb.innerHTML = `
+      <button class="lb-btn lb-close mono" type="button" aria-label="Close">Close ✕</button>
+      <button class="lb-btn lb-prev" type="button" aria-label="Previous image">←</button>
+      <figure class="lb-fig"><img alt=""><figcaption class="mono"></figcaption></figure>
+      <button class="lb-btn lb-next" type="button" aria-label="Next image">→</button>`;
+    document.body.appendChild(lb);
+
+    const lbImg = lb.querySelector("img");
+    const lbCap = lb.querySelector("figcaption");
+    let items = [];
+    let current = 0;
+    let returnFocus = null;
+
+    const show = (i) => {
+      current = (i + items.length) % items.length;
+      const img = items[current];
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      const cap = img.closest("figure").querySelector("figcaption");
+      lbCap.textContent = cap ? cap.textContent.trim() : "";
+      const multiple = items.length > 1;
+      lb.querySelector(".lb-prev").hidden = !multiple;
+      lb.querySelector(".lb-next").hidden = !multiple;
+    };
+    const open = (img) => {
+      // Only real, loaded images (placeholders are skipped).
+      items = Array.from(root.querySelectorAll(".fig:not(.cover) .fig-frame img"));
+      const i = items.indexOf(img);
+      if (i < 0) return;
+      returnFocus = document.activeElement;
+      lb.hidden = false;
+      document.body.classList.add("lb-open");
+      show(i);
+      lb.querySelector(".lb-close").focus();
+    };
+    const close = () => {
+      lb.hidden = true;
+      document.body.classList.remove("lb-open");
+      lbImg.removeAttribute("src");
+      if (returnFocus) returnFocus.focus();
+    };
+
+    root.addEventListener("click", (e) => {
+      const img = e.target.closest(".fig-frame img");
+      if (img) open(img);
+    });
+    root.addEventListener("keydown", (e) => {
+      const img = e.target.closest && e.target.closest(".fig-frame img");
+      if (img && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(img); }
+    });
+    // Make images keyboard-reachable once they've loaded.
+    root.querySelectorAll(".fig:not(.cover) .fig-frame img").forEach((img) => {
+      img.addEventListener("load", () => {
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-label", `Open: ${img.alt}`);
+      }, { once: true });
+    });
+
+    lb.querySelector(".lb-close").addEventListener("click", close);
+    lb.querySelector(".lb-prev").addEventListener("click", () => show(current - 1));
+    lb.querySelector(".lb-next").addEventListener("click", () => show(current + 1));
+    lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+    document.addEventListener("keydown", (e) => {
+      if (lb.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") show(current - 1);
+      else if (e.key === "ArrowRight") show(current + 1);
+      else if (e.key === "Tab") {
+        // Keep focus inside the viewer.
+        const btns = Array.from(lb.querySelectorAll("button:not([hidden])"));
+        const first = btns[0], last = btns[btns.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  /* ---------- Contact ---------- */
+
+  function renderContact() {
+    const emailEl = document.querySelector("[data-email]");
+    if (emailEl) {
+      emailEl.innerHTML = SITE.email
+        ? `<a class="textlink" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`
+        : todo("Add your email in js/config.js");
+    }
+
+    // On the public site, hide contact details that haven't been filled in yet.
+    if (emailEl && !SITE.email && !PREVIEW) emailEl.closest(".detail").hidden = true;
+    const socialEl = document.querySelector("[data-socials]");
+    if (socialEl) {
+      const links = (SITE.socials || []).filter((s) => s && s.url);
+      socialEl.innerHTML = links.length
+        ? links.map((s) => `<li><a class="textlink" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a></li>`).join("")
+        : `<li>${todo("Add social links in js/config.js")}</li>`;
+      if (!links.length && !PREVIEW) socialEl.closest(".detail").hidden = true;
+    }
+
+    const form = document.getElementById("contact-form");
+    const status = document.getElementById("form-status");
+    const button = form.querySelector("button[type=submit]");
+    const say = (msg, kind) => {
+      status.textContent = msg;
+      status.dataset.kind = kind || "";
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (form.elements._gotcha.value) return; // spam trap
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+
+      if (SITE.formEndpoint) {
+        button.disabled = true;
+        say("Sending…");
+        try {
+          const res = await fetch(SITE.formEndpoint, {
+            method: "POST",
+            body: data,
+            headers: { Accept: "application/json" }
+          });
+          if (!res.ok) throw new Error(res.statusText);
+          form.reset();
+          say("Thank you. Your message has been sent.", "ok");
+        } catch (err) {
+          say(
+            SITE.email
+              ? `Sorry, something went wrong. Please email ${SITE.email} directly.`
+              : "Sorry, something went wrong. Please try again later.",
+            "error"
+          );
+        } finally {
+          button.disabled = false;
+        }
+      } else if (SITE.email) {
+        const subject = `Portfolio enquiry from ${data.get("name")}`;
+        const body = `${data.get("message")}\n\n${data.get("name")}\n${data.get("email")}`;
+        location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        say("Your email app should now open with your message ready to send.", "ok");
+      } else {
+        say("The contact form isn't connected yet. See js/config.js.", "error");
+      }
+    });
+  }
+
+  /* ---------- go ---------- */
+
+  if (page === "work") renderWork();
+  else if (page === "project") renderProject();
+  else if (page === "contact") renderContact();
+})();
