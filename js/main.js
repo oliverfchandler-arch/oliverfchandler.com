@@ -55,6 +55,41 @@
   document.querySelectorAll("[data-affiliation]").forEach((el) => (el.textContent = SITE.affiliation || ""));
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
+  /* ---------- Home: technical-pen loops round the links ---------- */
+
+  // Each loop is drawn in a 100 x 40 box. Re-plot it in the link's real pixel
+  // size so the line keeps one even weight however wide the word is.
+  const LOOPS = [
+    "M13 9 C30 2 76 1 92 9 C101 15 100 29 86 34 C64 41 25 40 10 33 C0 28 1 15 13 8 C25 2 46 1 60 4",
+    "M10 11 C24 3 74 0 91 8 C100 13 101 28 88 34 C70 41 28 41 12 35 C1 30 0 17 11 10 C22 4 40 2 55 3",
+    "M15 8 C34 1 80 3 93 11 C101 17 98 31 83 35 C61 40 22 39 9 32 C1 27 2 14 15 9 C28 4 50 2 63 5",
+  ];
+  const penLoop = (i) =>
+    `<svg class="pencil" aria-hidden="true" focusable="false"><path pathLength="1" d="${LOOPS[i % LOOPS.length]}"/></svg>`;
+  function fitLoops() {
+    document.querySelectorAll(".pencil").forEach((svg) => {
+      const path = svg.querySelector("path");
+      if (!path.dataset.d) path.dataset.d = path.getAttribute("d");
+      const { width: w, height: h } = svg.getBoundingClientRect();
+      if (!w || !h) return;
+      let i = 0;
+      // The curved ends (first and last 18 units) keep their drawn proportions;
+      // only the straight middle stretches, so long names don't squash the ends.
+      const u = h / 40, E = 18;
+      const sx = w > 100 * u
+        ? (x) => x <= E ? x * u : x >= 100 - E ? w - (100 - x) * u
+            : E * u + (x - E) / (100 - 2 * E) * (w - 2 * E * u)
+        : (x) => x * w / 100;
+      const d = path.dataset.d.replace(/-?\d*\.?\d+/g, (n) =>
+        (i++ % 2 ? +n * u : sx(+n)).toFixed(1));
+      svg.setAttribute("viewBox", `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`);
+      path.setAttribute("d", d);
+    });
+  }
+  fitLoops();
+  addEventListener("resize", fitLoops);
+  if (document.fonts) document.fonts.ready.then(fitLoops);
+
   /* ---------- Work (home) ---------- */
 
   // Projects page: a stack of cards. The front card is largest; each one behind
@@ -79,10 +114,8 @@
     const list = document.querySelector("[data-deck-list]");
     if (list) {
       list.innerHTML = PROJECTS.map((p, i) => `
-        <li><a href="${projectUrl(p)}" data-i="${i}">
-          <span class="dl-num mono">${pad(i + 1)}</span>
-          <span class="dl-title">${esc(p.title)}</span>
-        </a></li>`).join("");
+        <li><a href="${projectUrl(p)}" data-i="${i}">${esc(p.title)}${penLoop(i)}</a></li>`).join("");
+      fitLoops();
       list.addEventListener("mouseover", (e) => {
         const a = e.target.closest("a[data-i]");
         if (a && Number(a.dataset.i) !== current) go(Number(a.dataset.i));
