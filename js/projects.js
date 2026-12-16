@@ -27,7 +27,7 @@ window.PROJECTS = [
     stage: "MSci Year 3, Studio 3C",
     collaborators: "",
     tools: "",
-    cover: "cover.jpg",
+    cover: "render-seating.jpg",
     description: [
       "Activated Thresholds investigates how Mahogany Hall's architecture in Storyville staged porous boundaries between front-of-house spectacle and back-of-house intimacy, with thresholds constantly redrawn by the movements and performances of musicians.",
       "It also studies how early jazz publishing used symbols, colour and composition to frame how jazz spaces, performers and audiences were seen, treating print as another place where thresholds of access and perception were designed.",
@@ -62,10 +62,25 @@ window.PROJECTS = [
         ]
       },
       {
+        title: "Site",
+        description: [
+          "The site is Rue du Lac 6 in the Ixelles Pond District of Brussels, a 1950s–60s apartment block directly opposite Sterner's Studio. Its raw concrete and rational design stand out in a district full of ornate architecture, marking the city's shift from Art Nouveau town houses to functional apartments for a growing population.",
+          "Sterner's Studio, designed by Ernest Delune and built between 1893 and 1902, was the home and workshop of the glass-maker Clas Grüner Sterner and is now listed heritage. Rather than competing with its ornament, the project reinterprets \"excess\" through spatiality, perception and materiality, so that it holds a dialogue with this piece of Brussels heritage."
+        ],
+        images: [
+          { src: "site-location.jpg", caption: "Brussels in context, 10km" },
+          { src: "site-map.jpg", caption: "Site context: the site and Sterner's Studio beside the Ixelles ponds, with nearby restaurants, retail, health and hotels" },
+          { src: "site-existing-plan.jpg", caption: "1:100 site plan of the existing building, with ground and first floors", wide: true },
+          { src: "process-existing.jpg", caption: "Visualisation of the existing 1950s apartment building", wide: true },
+          { src: "site-west-elevation.jpg", caption: "West site elevation: the apartments on site among their neighbours", wide: true },
+          { src: "process-sterner.jpg", caption: "Visualisation of Sterner's Studio", wide: true },
+          { src: "site-east-elevation.jpg", caption: "East site elevation, with Sterner's Studio at its centre", wide: true },
+          { src: "site-sterner-details.jpg", caption: "Sterner's Studio: Art Nouveau entrance, stonework and ironwork details" }
+        ]
+      },
+      {
         title: "Process",
         images: [
-          { src: "process-existing.jpg", caption: "Site context: visualisation of the existing 1950s apartment building" },
-          { src: "process-sterner.jpg", caption: "Site context: visualisation of Sterner's Studio" },
           { src: "process-concept.jpg", caption: "Visualising parameters: concept render" },
           { src: "process-venue-1.jpg", caption: "Ground floor venue, render iteration 1" },
           { src: "process-instrument.jpg", caption: "Beyond sound: the building as instrument" },
@@ -173,6 +188,24 @@ window.PROJECTS = [
         ]
       },
       {
+        title: "Site",
+        description: [
+          "The site sits on the bank of the Swale Estuary, which separates the Isle of Sheppey from the north Kent coast, 1h30m from London by train. Most of the island is below sea level: the 1953 flood, the worst in UK history, hit Sheppey hard, and the bank has since been raised to 5.5m so the site now floods only once in a hundred years. The estuary bed is very soft black clay with high salt content, supporting a saltmarsh of halophytes, algae and birds.",
+          "Sheppey has around 40,000 residents and three prisons, one of the densest prison populations in the UK. To understand why local farmers leave the land unused, we built a 'weather diviner' that corroded copper and zinc electrodes in boreholes across the site: salinity rose moving inland, away from the water's edge, where salt builds up rather than washing away."
+        ],
+        images: [
+          { src: "site-flood-1953.jpg", caption: "Military rescue on our site during the 1953 great flood" },
+          { src: "site-plan-key.jpg", caption: "Site plan and key, with the national plan and the sun path and wind diagrams for the site" },
+          { src: "site-plan-hand.jpg", caption: "Site plan hand drawn at 1:2500" },
+          { src: "site-sketches.jpg", caption: "Site section, geology and ecology sketches, with photographs of the saltmarsh" },
+          { src: "site-island.jpg", caption: "The Isle of Sheppey: the site, its towns and the island's three prisons" },
+          { src: "site-topography.jpg", caption: "Topography: the bridge elevation, geology and flood bank of the Swale in one section", wide: true },
+          { src: "site-salinity-map.jpg", caption: "Salinity readings map: the six test locations across the site, numbered 1 to 6. The electrodes from each location are shown in F.09", wide: true },
+          { src: "site-salinity-test.jpg", caption: "How the readings were made: the borehole device digs a well at each location, where copper and zinc electrodes corrode in the groundwater to produce the results in F.09" },
+          { src: "site-electrodes.jpg", caption: "The results: corroded copper and zinc electrodes from locations 1 to 6 on the map in F.07. The colour of the copper indicates salinity, and the waterline on each plate shows how high the groundwater rose" }
+        ]
+      },
+      {
         title: "Process",
         images: [
           { src: "process-allotment.jpg", caption: "Iteration 1: resolved allotment design, 1:50 model" },
@@ -201,7 +234,7 @@ window.PROJECTS = [
     stage: "MSci Year 3, Skills module",
     collaborators: "",
     tools: "Blender, Adobe Substance 3D Painter, Unreal Engine",
-    cover: "cover.jpg",
+    cover: "gameplay-01.jpg",
     description: [
       "A first-person, open-world discovery game set on London's South Bank, reshaped into a sprawling sandy beach after cataclysmic floods. Players arrive in a dark, moody expanse at low tide, where urban remnants mingle with tidal rocks and softly lit artefacts reveal the area's history as they are found.",
       "The game takes its lead from Alenda Y. Chang's Playing Nature: Ecology in Video Games, which criticises games that treat their environments as mere scenery. Its pillars are contextual honesty and environmental understanding: the artefacts were measured, photographed and 3D-scanned on the foreshore at low tide, then modelled in Blender.",
@@ -226,10 +259,24 @@ window.PROJECTS = [
         ]
       },
       {
+        title: "Site",
+        description: [
+          "The game is set on London's South Bank, on the Thames foreshore. The area has a long history: an entertainment district outside the City in the Middle Ages, the watermen who ferried Londoners across before the bridges were built, and the timber and brick trades that once handled most of the Port of London's timber and supplied clay for the city's housing boom.",
+          "On site I took measurements, photographs and LiDAR scans so that artefacts from the foreshore could be modelled accurately and brought into the game, where finding them teaches players about these periods of history."
+        ],
+        images: [
+          { src: "site-maps.jpg", caption: "The site on London's South Bank, 20km and 100m", wide: true },
+          { src: "site-photos.jpg", caption: "Photographs captured on site" },
+          { src: "site-timeline.jpg", caption: "Historical timeline of the South Bank, from the Middle Ages to the London Eye" },
+          { src: "site-history.jpg", caption: "Historical case studies: the Company of Watermen, the timber trade and the brick trade", wide: true },
+          { src: "site-measuring.jpg", caption: "Collecting data: measuring artefacts on the foreshore so they could be modelled in Blender", wide: true },
+          { src: "site-timber.jpg", caption: "LiDAR scan of a timber structure on the foreshore at low tide" },
+          { src: "site-scan.jpg", caption: "3D scan of an artefact on site, used directly in the game" }
+        ]
+      },
+      {
         title: "Process",
         images: [
-          { src: "site-timber.jpg", caption: "LiDAR scan of a timber structure on the foreshore at low tide" },
-          { src: "site-scan.jpg", caption: "3D scan of an artefact on site, used directly in the game" },
           { src: "blender-01.jpg", caption: "Blender modelling: artefact based on site measurements" },
           { src: "blender-02.jpg", caption: "Blender modelling: timber artefact" },
           { src: "substance.jpg", caption: "Texturing a brick in Substance 3D Painter" },
@@ -237,7 +284,6 @@ window.PROJECTS = [
           { src: "scene-early-02.jpg", caption: "An early version of the scene, before the atmosphere was refined" },
           { src: "climate.jpg", caption: "Climate: rain built with Unreal's Niagara system" },
           { src: "main-menu.jpg", caption: "The in-game instructions screen" },
-          { src: "site-fitting.jpg", caption: "Site visit: a fitting on the foreshore" }
         ]
       }
     ]
@@ -289,9 +335,28 @@ window.PROJECTS = [
         ]
       },
       {
-        title: "Process",
+        title: "Site",
+        description: [
+          "The site is the ball games area at the heart of the Golden Lane Estate in the City of London. Victorian warehouses stood here until incendiary bombs destroyed them in 1940; the City bought the land in 1951, and Chamberlin, Powell and Bon's competition-winning estate took nine years to build, with 1,400 homes alongside a pool, playground, nursery, community centre, pub and shops.",
+          "Mapping the estate showed the site at the centre of its formal uses and routes, and residents claiming steps and walkways as informal social space. But sitting below street level and hidden by trees and steps, the site is barely visible from the surrounding flats, and residents told me it goes largely unused, which led to a project that gives it back to the community."
+        ],
         images: [
           { src: "site.jpg", caption: "The site: the ball games area on the Golden Lane Estate" },
+          { src: "site-bombed.jpg", caption: "The bombed site before the estate was built" },
+          { src: "site-estate.jpg", caption: "The Golden Lane Estate in the 1960s and 1970s" },
+          { src: "site-scaled-plan.jpg", caption: "1:100 plan of the site, hand drawn", wide: true },
+          { src: "site-scaled-section.jpg", caption: "1:100 section through the site, showing the ramp down to the sunken ball games area", wide: true },
+          { src: "site-scaled-elevation.jpg", caption: "1:10 elevation, recording the pavement slabs and the spray-painted goal" },
+          { src: "site-routes.jpg", caption: "Routes linking the estate's formal services, with the site at their centre" },
+          { src: "site-formal-uses.jpg", caption: "The site as part of its surroundings: formal uses of the estate", wide: true },
+          { src: "site-informal-uses.jpg", caption: "Informal uses: steps and walkways claimed by residents as places to sit and talk" },
+          { src: "site-public-private.jpg", caption: "Public, private and residents-only areas of the estate" },
+          { src: "site-visibility.jpg", caption: "Site visibility: how little of the site can be seen from the surrounding blocks", wide: true }
+        ]
+      },
+      {
+        title: "Process",
+        images: [
           { src: "concept-sketch.jpg", caption: "Concept: centralising the core areas" },
           { src: "sketch-model.jpg", caption: "Paper sketch model following the quick modelling workshop" },
           { src: "clay-card-model.jpg", caption: "1:100 clay and card sketch model" },

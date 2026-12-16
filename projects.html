@@ -8,9 +8,6 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Projects · Oliver Chandler</title>
   <meta name="description" content="Architecture portfolio of Oliver Chandler, MSci Architecture, Bartlett School of Architecture, UCL.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://use.typekit.net/hjp8krn.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -19,7 +16,7 @@
 
   <div class="sheet">
     <header class="masthead">
-      <span class="mh-name" data-site-name>Oliver Chandler</span>
+      <a class="mh-name" href="index.html" data-site-name>Oliver Chandler</a>
       <nav class="mh-nav" aria-label="Main">
         <a href="index.html" data-nav="home">Home</a>
         <a href="projects.html" data-nav="projects">Projects</a>
@@ -28,14 +25,20 @@
       </nav>
     </header>
 
-    <main id="main">
-
-      <div class="section-rule mono">
-        <span>Projects</span>
-        <span data-count></span>
+    <main id="main" class="deck-page">
+      <h1 class="visually-hidden">Projects</h1>
+      <nav class="deck-list" aria-label="All projects">
+        <p class="deck-list-label mono">All projects</p>
+        <ol data-deck-list></ol>
+      </nav>
+      <div class="deck-wrap">
+        <div class="deck" id="deck" style="--n: 4"></div>
+        <p class="deck-caption mono" aria-live="polite">
+          <span data-deck-count></span>
+          <span data-deck-meta></span>
+        </p>
+        <p class="deck-hint mono">Scroll, swipe or use the arrow keys · click to open</p>
       </div>
-
-      <div class="work-grid" id="work-grid"></div>
     </main>
 
     <footer class="footer mono">

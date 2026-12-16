@@ -57,33 +57,110 @@
 
   /* ---------- Work (home) ---------- */
 
+  // Projects page: a stack of cards. The front card is largest; each one behind
+  // sits higher and smaller so its title band peeks out above the next.
   function renderWork() {
-    const intro = document.querySelector("[data-intro]");
-    if (intro) intro.innerHTML = orTodo(SITE.intro, "Add a one-line introduction in js/config.js");
-    // On the public site, leave out an introduction that hasn't been written yet.
-    if (intro && !SITE.intro && !PREVIEW) intro.closest("section").hidden = true;
+    const deck = document.getElementById("deck");
+    if (!deck) return;
+    const N = PROJECTS.length;
+    deck.style.setProperty("--n", N);
+    deck.innerHTML = PROJECTS.map((p, i) => `
+      <a class="deck-card" href="${projectUrl(p)}" data-i="${i}">
+        <span class="deck-band">
+          <span class="deck-title">${esc(p.title)}</span>
+        </span>
+        <span class="deck-img">${image(imgPath(p, p.cover), `${p.title}: cover image`, "Cover image")}</span>
+      </a>`).join("");
+    // Every card is on screen at once, so load all the images straight away.
+    deck.querySelectorAll("img").forEach((img) => { img.loading = "eager"; });
+    armPlaceholders(deck);
 
-    const count = document.querySelector("[data-count]");
-    if (count) count.textContent = `${pad(PROJECTS.length)} projects`;
+    // The same projects as a plain list: click one to open it, hover to preview it in the stack.
+    const list = document.querySelector("[data-deck-list]");
+    if (list) {
+      list.innerHTML = PROJECTS.map((p, i) => `
+        <li><a href="${projectUrl(p)}" data-i="${i}">
+          <span class="dl-num mono">${pad(i + 1)}</span>
+          <span class="dl-title">${esc(p.title)}</span>
+        </a></li>`).join("");
+      list.addEventListener("mouseover", (e) => {
+        const a = e.target.closest("a[data-i]");
+        if (a && Number(a.dataset.i) !== current) go(Number(a.dataset.i));
+      });
+      list.addEventListener("focusin", (e) => {
+        const a = e.target.closest("a[data-i]");
+        if (a) go(Number(a.dataset.i));
+      });
+    }
+    const listLinks = list ? Array.from(list.querySelectorAll("a[data-i]")) : [];
 
-    const grid = document.getElementById("work-grid");
-    grid.innerHTML = PROJECTS.map((p, i) => {
-      const details = [p.type, p.location].filter(Boolean).join(" · ");
-      return `
-        <a class="card" href="${projectUrl(p)}">
-          <div class="card-head mono">
-            <span>${pad(i + 1)}</span>
-            <span>${p.year ? esc(p.year) : "—"}</span>
-          </div>
-          <div class="card-img">${image(imgPath(p, p.cover), `${p.title}: cover image`, "Cover image")}</div>
-          <div class="card-foot">
-            <h2>${esc(p.title)}</h2>
-            <p class="mono">${details ? esc(details) : "&nbsp;"}</p>
-          </div>
-        </a>`;
-    }).join("");
-    armPlaceholders(grid);
+    const cards = Array.from(deck.querySelectorAll(".deck-card"));
+    const countEl = document.querySelector("[data-deck-count]");
+    const metaEl = document.querySelector("[data-deck-meta]");
+    let current = 0;
+
+    const layout = () => {
+      cards.forEach((c, i) => {
+        const d = (i - current + N) % N;           // 0 = front
+        c.style.setProperty("--d", d);
+        c.style.zIndex = N - d;
+        c.classList.toggle("is-front", d === 0);
+        if (d === 0) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current");
+      });
+      listLinks.forEach((a, i) => a.classList.toggle("is-current", i === current));
+      const p = PROJECTS[current];
+      if (countEl) countEl.textContent = `${pad(current + 1)} / ${pad(N)}`;
+      if (metaEl) metaEl.textContent = [p.type, p.location].filter(Boolean).join(" · ");
+    };
+    const go = (i) => { current = (i + N) % N; layout(); };
+    const step = (dir) => go(current + dir);
+
+    // A back card is brought forward; the front card opens its project.
+    deck.addEventListener("click", (e) => {
+      const c = e.target.closest(".deck-card");
+      if (!c) return;
+      const i = Number(c.dataset.i);
+      if (i !== current) { e.preventDefault(); go(i); }
+    });
+    deck.addEventListener("focusin", (e) => {
+      const c = e.target.closest(".deck-card");
+      if (c && Number(c.dataset.i) !== current) go(Number(c.dataset.i));
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    });
+
+    // Scrolling moves through the stack, one card per gesture (unless the page
+    // itself is too tall for the screen, then scrolling behaves normally).
+    let acc = 0, locked = false;
+    window.addEventListener("wheel", (e) => {
+      if (document.documentElement.scrollHeight > window.innerHeight + 4) return;
+      if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      e.preventDefault();
+      if (locked) return;
+      acc += e.deltaY;
+      if (Math.abs(acc) > 30) {
+        step(acc > 0 ? 1 : -1);
+        acc = 0; locked = true;
+        setTimeout(() => { locked = false; }, 550);
+      }
+    }, { passive: false });
+
+    // Swipe up/down on the stack.
+    let y0 = null;
+    deck.addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; }, { passive: true });
+    deck.addEventListener("touchend", (e) => {
+      if (y0 === null) return;
+      const dy = y0 - e.changedTouches[0].clientY;
+      if (Math.abs(dy) > 40) step(dy > 0 ? 1 : -1);
+      y0 = null;
+    });
+
+    layout();
   }
+
 
   /* ---------- Project page ---------- */
 
