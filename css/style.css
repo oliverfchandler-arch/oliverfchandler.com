@@ -514,7 +514,6 @@ body.is-home { background-image: none; }
   color: var(--muted);
 }
 .footer a { text-decoration: none; color: var(--ink); }
-.scalebar { width: 120px; height: 14px; color: var(--ink); }
 
 /* ---------- Responsive ---------- */
 
@@ -532,7 +531,6 @@ body.is-home { background-image: none; }
   .mh-nav { gap: 18px; }
   .home-nav { flex-direction: column; gap: 10px; }
   .meta > div { grid-template-columns: 7.5em 1fr; }
-  .scalebar { display: none; }
   .pager { grid-template-columns: 1fr; }
   .pager-link.next { border-left: 0; border-top: 1px solid var(--rule); }
 }
