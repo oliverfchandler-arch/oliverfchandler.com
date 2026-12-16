@@ -466,6 +466,37 @@ body.is-home { background-image: none; }
   background: var(--sheet);
 }
 
+/* ---------- About ---------- */
+
+.about-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.about-photo { margin: 0; max-width: 440px; justify-self: end; width: 100%; }
+.about-photo img { display: block; width: 100%; height: auto; }
+.about-text { max-width: 30ch; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.25; letter-spacing: -0.01em; }
+.about-text p + p { margin-top: .8em; }
+.cv {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 96px);
+  margin-top: clamp(48px, 7vw, 96px);
+}
+.cv-head { color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+.cv-list { list-style: none; margin: 0; padding: 0; }
+.cv-item { padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.cv-title { font-size: 19px; font-weight: 700; }
+.cv-place { margin-top: 2px; font-size: 17px; }
+.cv-detail { font-size: 17px; color: var(--muted); }
+.cv-place + .cv-detail, .cv-title + .cv-detail { margin-top: 6px; }
+.cv-text { margin-top: 8px; font-size: 17px; max-width: 52ch; }
+@media (max-width: 860px) {
+  .cv, .about-top { grid-template-columns: 1fr; }
+  .about-photo { justify-self: start; max-width: 360px; }
+}
+
 /* ---------- Contact ---------- */
 
 .contact-grid {

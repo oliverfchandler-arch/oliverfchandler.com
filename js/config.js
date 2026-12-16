@@ -12,15 +12,31 @@ window.SITE = {
   intro: "",
 
   // Public email shown on the Contact page.
-  // About page text, one string per paragraph. Empty for now.
-  about: [],
+  // About page: an introduction (one string per paragraph), then
+  // Education and Work experience lists.
+  about: [
+    "Hi, I’m Oliver, a fourth-year MSci Architecture student at the Bartlett School of Architecture, UCL, currently completing my ARB/RIBA Parts 1 & 2 as part of my course."
+  ],
+
+  education: [
+    { title: "MSci Architecture", place: "Bartlett School of Architecture, UCL", detail: ["ARB/RIBA Parts 1 & 2", "Currently completing year 4 of 5"] },
+    { title: "A-Levels", place: "", detail: ["Photography (A*)", "Fine Art (A)", "Government and Politics (A)"] }
+  ],
+
+  experience: [
+    { title: "Freelance Book Cover Designer", place: "", text: "I have published five book cover designs for Routledge, Edinburgh University Press and University of Westminster Press." },
+    { title: "Assistant Photographer", place: "Fast2Foto", text: "Before starting my degree, I worked with a wide range of clients, from individual headshots to large corporate events, which taught me teamwork and communication." }
+  ],
 
   email: "oliverfchandler@icloud.com",
 
   // Social links for the Contact page, for example:
   // { label: "Instagram", url: "https://www.instagram.com/yourname" },
   // { label: "LinkedIn",  url: "https://www.linkedin.com/in/yourname" },
-  socials: [],
+  socials: [
+    { label: "Instagram", url: "https://www.instagram.com/oliverc.studio/" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/oliver-chandler-455479320/" }
+  ],
 
   // Where the contact form sends messages. Create a free form at
   // https://formspree.io and paste its endpoint here,

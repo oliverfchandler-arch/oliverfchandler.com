@@ -477,6 +477,19 @@
     el.innerHTML = paras.length
       ? paras.map((para) => `<p>${esc(para)}</p>`).join("")
       : `<p>${todo("Add your About text in js/config.js")}</p>`;
+
+    // Education and Work experience: a title, where, then detail lines or text.
+    document.querySelectorAll("[data-cv]").forEach((list) => {
+      const items = [].concat(SITE[list.dataset.cv] || []).filter((it) => it && it.title);
+      list.innerHTML = items.map((it) => `
+        <li class="cv-item">
+          <h3 class="cv-title">${esc(it.title)}</h3>
+          ${it.place ? `<p class="cv-place">${esc(it.place)}</p>` : ""}
+          ${[].concat(it.detail || []).map((d) => `<p class="cv-detail">${esc(d)}</p>`).join("")}
+          ${it.text ? `<p class="cv-text">${esc(it.text)}</p>` : ""}
+        </li>`).join("");
+      if (!items.length) list.closest(".cv-block").hidden = true;
+    });
   }
 
   function renderContact() {
