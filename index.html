@@ -14,12 +14,51 @@
 
   <main class="home">
     <div class="home-text">
-      <h1 class="home-name" data-site-name>Oliver Chandler</h1>
-      <nav class="home-nav" aria-label="Main">
-        <a href="projects.html">Projects<svg class="pencil" viewBox="0 0 100 40" aria-hidden="true" focusable="false"><path pathLength="1" d="M13 9 C30 2 76 1 92 9 C101 15 100 29 86 34 C64 41 25 40 10 33 C0 28 1 15 13 8 C25 2 46 1 60 4"/></svg></a>
-        <a href="about.html">About<svg class="pencil" viewBox="0 0 100 40" aria-hidden="true" focusable="false"><path pathLength="1" d="M10 11 C24 3 74 0 91 8 C100 13 101 28 88 34 C70 41 28 41 12 35 C1 30 0 17 11 10 C22 4 40 2 55 3"/></svg></a>
-        <a href="contact.html">Contact<svg class="pencil" viewBox="0 0 100 40" aria-hidden="true" focusable="false"><path pathLength="1" d="M15 8 C34 1 80 3 93 11 C101 17 98 31 83 35 C61 40 22 39 9 32 C1 27 2 14 15 9 C28 4 50 2 63 5"/></svg></a>
-      </nav>
+      <div class="home-scene">
+        <h1 class="home-name" data-site-name>Oliver Chandler</h1>
+        <nav class="home-house" aria-label="Main">
+          <svg viewBox="0 0 600 440" role="presentation">
+            <defs>
+              <pattern id="room-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line class="hatch-line" x1="0" y1="0" x2="0" y2="9"/>
+              </pattern>
+            </defs>
+            <!-- rooms: each one is a link -->
+            <a href="about.html" class="room">
+              <polygon class="room-fill" points="70,220 70,206 300,52 368,98 368,220"/>
+              <text class="room-label" x="232" y="196">About</text>
+            </a>
+            <a href="projects.html" class="room">
+              <rect class="room-fill" x="70" y="230" width="298" height="200"/>
+              <text class="room-label" x="219" y="342">Projects</text>
+            </a>
+            <a href="contact.html" class="room">
+              <polygon class="room-fill" points="376,430 376,103 530,206 530,430"/>
+              <text class="room-label" x="452" y="312">Contact</text>
+            </a>
+            <!-- cut elements (poché): walls, floors, roof -->
+            <g class="cut">
+              <rect x="60" y="196" width="10" height="244"/>
+              <rect x="530" y="196" width="10" height="244"/>
+              <rect x="60" y="220" width="316" height="10"/>
+              <rect x="60" y="430" width="480" height="10"/>
+              <rect x="368" y="85" width="8" height="345"/>
+            </g>
+            <path class="roof" d="M36 216 L300 39 L564 216"/>
+            <!-- openings: windows and the front door, cut through the walls -->
+            <g class="opening">
+              <rect x="59" y="295" width="12" height="80"/>
+              <rect x="529" y="214" width="12" height="50"/>
+              <rect x="529" y="330" width="12" height="100"/>
+            </g>
+            <g class="glazing">
+              <path d="M63 295 V375 M67 295 V375 M533 214 V264 M537 214 V264"/>
+              <path d="M529 330 H541"/>
+              <rect class="door" x="531.5" y="331" width="7" height="99"/>
+            </g>
+          </svg>
+        </nav>
+      </div>
     </div>
   </main>
 

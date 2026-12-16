@@ -138,6 +138,47 @@ h1, h2, h3, p { margin: 0; }
 }
 .home-nav { gap: clamp(20px, 3vw, 44px); font-size: clamp(20px, 2.2vw, 28px); }
 
+/* Home page: the name and a house in section share one ground line, which runs
+   across the text column. Each room of the house is a link. */
+.home-scene {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  column-gap: clamp(24px, 4vw, 80px);
+  row-gap: clamp(24px, 4vw, 40px);
+  border-bottom: 1.5px solid var(--ink);      /* the ground line */
+}
+.home-scene .home-name { padding-bottom: 0.1em; flex: none; }
+.home-house { margin-left: auto; flex: 0 1 600px; min-width: 260px; }   /* as large as fits beside the name */
+.home-house svg { display: block; width: 100%; height: auto; overflow: visible; margin-bottom: -1px; }
+.home-house .cut { fill: var(--ink); }
+.home-house .roof { fill: none; stroke: var(--ink); stroke-width: 10; stroke-linejoin: miter; }
+.home-house .opening { fill: var(--paper); }
+.home-house .glazing { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.home-house .glazing .door { stroke-width: 1.6; }   /* the front door, closed, drawn in section */
+.home-house .hatch-line { stroke: var(--accent); stroke-width: 1.6; }
+.home-house .room-fill {
+  fill: url(#room-hatch);
+  fill-opacity: 0;                          /* invisible, but still clickable */
+  transition: fill-opacity .25s;
+}
+.home-house .room-label {
+  font-size: 34px;
+  text-anchor: middle;
+  fill: var(--ink);
+  transition: fill .2s;
+}
+.home-house .room:hover .room-fill,
+.home-house .room:focus-visible .room-fill { fill-opacity: 1; }
+.home-house .room:hover .room-label,
+.home-house .room:focus-visible .room-label { fill: var(--accent-text); }
+.home-house .room:focus { outline: none; }
+@media (max-width: 860px) {
+  .home-scene { flex-wrap: wrap; }
+  .home-house { margin: 0 auto; flex: none; width: min(100%, 480px); }
+  .home-house .room-label { font-size: 36px; }
+}
+
 /* Home page: name in Medium, links in Regular */
 .home-name { font-weight: 500; letter-spacing: -0.025em; line-height: 1; }
 .home-nav { font-weight: 400; letter-spacing: 0; }

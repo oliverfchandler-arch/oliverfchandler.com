@@ -90,6 +90,7 @@
   addEventListener("resize", fitLoops);
   if (document.fonts) document.fonts.ready.then(fitLoops);
 
+
   /* ---------- Work (home) ---------- */
 
   // Projects page: a stack of cards. The front card is largest; each one behind

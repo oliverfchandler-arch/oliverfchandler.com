@@ -245,7 +245,7 @@ window.PROJECTS = [
       {
         title: "Gameplay",
         images: [
-          { youtube: "53dDcc72dbE", caption: "Outcome video: a playthrough of the finished game", wide: true },
+          { youtube: "nqRfy2Gjw4Y", caption: "Outcome video: a playthrough of the finished game", wide: true },
           { src: "gameplay-01.jpg", caption: "The finished game: low tide on the flooded South Bank", wide: true },
           { src: "gameplay-02.jpg", caption: "The finished game", wide: true },
           { src: "refined-01.jpg", caption: "A lit artefact waiting to be discovered" },
