@@ -238,12 +238,14 @@ window.PROJECTS = [
     description: [
       "A first-person, open-world discovery game set on London's South Bank, reshaped into a sprawling sandy beach after cataclysmic floods. Players arrive in a dark, moody expanse at low tide, where urban remnants mingle with tidal rocks and softly lit artefacts reveal the area's history as they are found.",
       "The game takes its lead from Alenda Y. Chang's Playing Nature: Ecology in Video Games, which criticises games that treat their environments as mere scenery. Its pillars are contextual honesty and environmental understanding: the artefacts were measured, photographed and 3D-scanned on the foreshore at low tide, then modelled in Blender.",
-      "The stories they tell come from the South Bank's historic trades: the watermen who ferried passengers across the Thames before the bridges, and London's brick and timber trades. It was my first project in Blender, Substance 3D Painter and Unreal Engine."
+      "The stories they tell come from the South Bank's historic trades: the watermen who ferried passengers across the Thames before the bridges, and London's brick and timber trades.",
+      "I had never used Blender, Substance 3D Painter or Unreal Engine before this project. Learning all three from scratch was a key motivator of this project."
     ],
     sections: [
       {
         title: "Gameplay",
         images: [
+          { youtube: "53dDcc72dbE", caption: "Outcome video: a playthrough of the finished game", wide: true },
           { src: "gameplay-01.jpg", caption: "The finished game: low tide on the flooded South Bank", wide: true },
           { src: "gameplay-02.jpg", caption: "The finished game", wide: true },
           { src: "refined-01.jpg", caption: "A lit artefact waiting to be discovered" },
@@ -276,14 +278,17 @@ window.PROJECTS = [
       },
       {
         title: "Process",
+        description: [
+          "Everything here was a first attempt. I began with tutorials: in Blender, how to create and shape objects, apply modifiers, sculpt and export models; in Unreal Engine, how to build a scene, set the lighting, map materials and use nanite displacement.",
+          "I then modelled the artefacts in Blender, textured them in Substance 3D Painter, and brought them together in Unreal Engine, where most of my learning took place, to make a playable game."
+        ],
         images: [
           { src: "blender-01.jpg", caption: "Blender modelling: artefact based on site measurements" },
           { src: "blender-02.jpg", caption: "Blender modelling: timber artefact" },
           { src: "substance.jpg", caption: "Texturing a brick in Substance 3D Painter" },
           { src: "scene-early-01.jpg", caption: "Setting up the scene in Unreal Engine" },
           { src: "scene-early-02.jpg", caption: "An early version of the scene, before the atmosphere was refined" },
-          { src: "climate.jpg", caption: "Climate: rain built with Unreal's Niagara system" },
-          { src: "main-menu.jpg", caption: "The in-game instructions screen" },
+          { src: "climate.jpg", caption: "Climate: rain built with Unreal's Niagara system" }
         ]
       }
     ]

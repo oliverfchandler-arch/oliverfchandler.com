@@ -234,7 +234,9 @@
           <figure class="fig${im.wide ? " wide" : ""}" id="${figId(j)}">
             <div class="fig-frame">
               <span class="fig-tag mono" aria-hidden="true">${fig}</span>
-              ${image(imgPath(p, im.src), caption || `${p.title}, figure ${fig}`, caption || `Fig. ${fig}`)}
+              ${im.youtube
+                ? `<div class="fig-video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(im.youtube)}?rel=0" title="${esc(caption || `${p.title}, figure ${fig}`)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
+                : image(imgPath(p, im.src), caption || `${p.title}, figure ${fig}`, caption || `Fig. ${fig}`)}
             </div>
             <figcaption><span class="mono">${fig}</span> ${caption ? esc(caption) : todo("Add caption")}</figcaption>
           </figure>`;
