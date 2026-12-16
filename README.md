@@ -4,7 +4,8 @@ The portfolio of Oliver Chandler, live at https://oliverfchandler.com. A plain s
 HTML, CSS and JavaScript, with no build step.
 
 To preview locally, run `py tools\dev_server.py` from the Project 1 folder and open
-http://localhost:8000 (it reloads as files change). The site's font, Osifont, is in `fonts/`.
+http://localhost:8000 (it reloads as files change). The font, Neue Haas Unica, comes from Adobe Fonts
+(kit `hjp8krn`); after changing the kit, bump the `?v=` on its link in every page.
 
 ## Where things go
 
