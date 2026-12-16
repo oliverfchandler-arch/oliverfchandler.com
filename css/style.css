@@ -6,8 +6,8 @@
   /* Palette */
   --paper: #F5F5F2;            /* background */
   --ink: #171717;              /* primary text and linework */
-  --accent: #D34B32;           /* accents: marks, underlines, focus */
-  --accent-text: #B33A24;      /* darker accent for text: #D34B32 is only 4:1 on the paper, this is 5.4:1 */
+  --accent: #263D32;           /* accents: marks, underlines, focus */
+  --accent-text: var(--accent);   /* #263D32 is dark enough for text as it is */
 
   /* Derived from the palette */
   --sheet: #FAFAF8;            /* panels, slightly lighter than the paper */
@@ -25,7 +25,7 @@
   /* Cursors: drafting crosshair (default), crosshair + ring in the accent (links),
      crosshair + crop marks (drawings that open larger). 32px SVG, hotspot at the centre. */
   --cur-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='square'%3E%3Cpath d='M15.5 2.5v9M15.5 19.5v9M2.5 15.5h9M19.5 15.5h9' stroke='%23F5F5F2' stroke-width='3'/%3E%3Cpath d='M15.5 2.5v9M15.5 19.5v9M2.5 15.5h9M19.5 15.5h9' stroke='%23171717' stroke-width='1'/%3E%3Crect x='14.5' y='14.5' width='2' height='2' fill='%23171717' stroke='%23F5F5F2' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E") 15 15, crosshair;
-  --cur-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='square'%3E%3Cpath d='M15.5 1.5v4M15.5 25.5v4M1.5 15.5h4M25.5 15.5h4' stroke='%23F5F5F2' stroke-width='3'/%3E%3Cpath d='M15.5 1.5v4M15.5 25.5v4M1.5 15.5h4M25.5 15.5h4' stroke='%23D34B32' stroke-width='1'/%3E%3Ccircle cx='15.5' cy='15.5' r='7.5' stroke='%23F5F5F2' stroke-width='3'/%3E%3Ccircle cx='15.5' cy='15.5' r='7.5' stroke='%23D34B32' stroke-width='1'/%3E%3Crect x='14.5' y='14.5' width='2' height='2' fill='%23D34B32' stroke='%23F5F5F2' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E") 15 15, pointer;
+  --cur-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='square'%3E%3Cpath d='M15.5 1.5v4M15.5 25.5v4M1.5 15.5h4M25.5 15.5h4' stroke='%23F5F5F2' stroke-width='3'/%3E%3Cpath d='M15.5 1.5v4M15.5 25.5v4M1.5 15.5h4M25.5 15.5h4' stroke='%23263D32' stroke-width='1'/%3E%3Ccircle cx='15.5' cy='15.5' r='7.5' stroke='%23F5F5F2' stroke-width='3'/%3E%3Ccircle cx='15.5' cy='15.5' r='7.5' stroke='%23263D32' stroke-width='1'/%3E%3Crect x='14.5' y='14.5' width='2' height='2' fill='%23263D32' stroke='%23F5F5F2' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E") 15 15, pointer;
   --cur-zoom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='square'%3E%3Cpath d='M15.5 5.5v6M15.5 19.5v6M5.5 15.5h6M19.5 15.5h6' stroke='%23F5F5F2' stroke-width='3'/%3E%3Cpath d='M15.5 5.5v6M15.5 19.5v6M5.5 15.5h6M19.5 15.5h6' stroke='%23171717' stroke-width='1'/%3E%3Cpath d='M5.5 9.5v-4h4M21.5 5.5h4v4M25.5 21.5v4h-4M9.5 25.5h-4v-4' stroke='%23F5F5F2' stroke-width='3'/%3E%3Cpath d='M5.5 9.5v-4h4M21.5 5.5h4v4M25.5 21.5v4h-4M9.5 25.5h-4v-4' stroke='%23171717' stroke-width='1'/%3E%3Crect x='14.5' y='14.5' width='2' height='2' fill='%23171717' stroke='%23F5F5F2' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E") 15 15, zoom-in;
 }
 
