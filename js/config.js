@@ -12,7 +12,7 @@ window.SITE = {
   intro: "",
 
   // Public email shown on the Contact page.
-  email: "",
+  email: "oliverfchandler@icloud.com",
 
   // Social links for the Contact page, for example:
   // { label: "Instagram", url: "https://www.instagram.com/yourname" },
