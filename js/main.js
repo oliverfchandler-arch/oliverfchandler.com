@@ -115,7 +115,7 @@
     const list = document.querySelector("[data-deck-list]");
     if (list) {
       list.innerHTML = PROJECTS.map((p, i) => `
-        <li><a href="${projectUrl(p)}" data-i="${i}">${esc(p.title)}${penLoop(i)}</a></li>`).join("");
+        <li><a href="${projectUrl(p)}" data-i="${i}">${esc(p.title)}${penLoop(i)}</a>${p.kind ? ` <span class="deck-kind">(${esc(p.kind)})</span>` : ""}</li>`).join("");
       fitLoops();
       list.addEventListener("mouseover", (e) => {
         const a = e.target.closest("a[data-i]");
@@ -521,6 +521,7 @@
           ${it.place ? `<p class="cv-place">${esc(it.place)}</p>` : ""}
           ${[].concat(it.detail || []).map((d) => `<p class="cv-detail">${esc(d)}</p>`).join("")}
           ${it.text ? `<p class="cv-text">${esc(it.text)}</p>` : ""}
+          ${it.url ? `<p class="cv-text"><a class="textlink" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.linkText || it.url)} ↗</a></p>` : ""}
         </li>`).join("");
       if (!items.length) list.closest(".cv-block").hidden = true;
     });

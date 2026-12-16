@@ -676,6 +676,7 @@ a:focus-visible > .pencil path {
 .deck-list ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.9em; }
 .deck-list a { text-decoration: none; line-height: 1.2; transition: color .2s; }
 .deck-list a:hover, .deck-list a.is-current { color: var(--accent-text); }
+.deck-kind { display: block; margin-top: 0.3em; font-size: 0.72em; color: var(--muted); }
 @media (max-width: 1000px) {
   .deck-page { grid-template-columns: 1fr; }
   .deck-wrap { grid-column: 1; grid-row: 1; }

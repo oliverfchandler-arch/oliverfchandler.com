@@ -24,6 +24,7 @@ window.PROJECTS = [
     year: "2026",
     location: "Rue du Lac, Ixelles, Brussels",
     type: "Jazz venue with accommodation for touring musicians",
+    kind: "jazz venue & musician accommodation",          // short summary shown in the projects list
     stage: "MSci Year 3, Studio 3C",
     collaborators: "",
     tools: "",
@@ -102,6 +103,7 @@ window.PROJECTS = [
     year: "2025",
     location: "Swale Estuary, Isle of Sheppey, Kent",
     type: "Education, restaurant and farm shop",
+    kind: "education & rehabilitation",          // short summary shown in the projects list
     stage: "MSci Year 2, Studio 2B",
     collaborators: "Tommy Dodd",
     tools: "",
@@ -231,6 +233,7 @@ window.PROJECTS = [
     year: "2026",
     location: "South Bank, London",
     type: "Video game",
+    kind: "open-world discovery game",          // short summary shown in the projects list
     stage: "MSci Year 3, Skills module",
     collaborators: "",
     tools: "Blender, Adobe Substance 3D Painter, Unreal Engine",
@@ -301,6 +304,7 @@ window.PROJECTS = [
     year: "2024",
     location: "Golden Lane Estate, City of London",
     type: "Multi-generational day care centre",
+    kind: "day care centre",          // short summary shown in the projects list
     stage: "MSci Year 1",
     collaborators: "",
     tools: "",

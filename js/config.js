@@ -24,6 +24,7 @@ window.SITE = {
   ],
 
   experience: [
+    { title: "Bartlett Summer Show Build", place: "Bartlett School of Architecture, UCL", detail: ["2023 – present"], text: "Each year I work with my studio to build our part of the Bartlett Summer Show.", url: "https://summer2026.bartlettarchucl.com/msci-studio3c-days-of-being-wild/year3-oliver-chandler", linkText: "My page in the Summer Show 2026 online" },
     { title: "Freelance Book Cover Designer", place: "", text: "I have published five book cover designs for Routledge, Edinburgh University Press and University of Westminster Press." },
     { title: "Assistant Photographer", place: "Fast2Foto", text: "Before starting my degree, I worked with a wide range of clients, from individual headshots to large corporate events, which taught me teamwork and communication." }
   ],
