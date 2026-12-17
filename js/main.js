@@ -265,7 +265,7 @@
         const fig = `${letter}.${pad(j + 1)}`;
         const caption = im.caption || "";
         return `
-          <figure class="fig${im.wide ? " wide" : ""}" id="${figId(j)}">
+          <figure class="fig${im.wide ? " wide" : ""}${im.tall ? " tall" : ""}" id="${figId(j)}">
             <div class="fig-frame">
               <span class="fig-tag mono" aria-hidden="true">${fig}</span>
               ${im.youtube

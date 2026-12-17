@@ -470,6 +470,8 @@ a:focus-visible > .pencil path {
   min-width: 0;
 }
 .gallery .fig.wide { grid-column: 1 / -1; }
+/* tall: a portrait figure spanning two rows, so the next two figures stack beside it */
+.gallery .fig.tall { grid-row: span 2; }
 .gallery .fig { scroll-margin-top: 20px; }
 .gallery .fig-frame { position: relative; transition: border-color .2s, box-shadow .2s; }
 .gallery .fig.is-hover .fig-frame { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
@@ -634,6 +636,7 @@ a:focus-visible > .pencil path {
 @media (max-width: 860px) {
   .intro, .pinfo, .contact-grid { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: 1fr; }
+  .gallery .fig.tall { grid-row: auto; }
   /* No room for a side key: captions go back under each figure */
   .psection { grid-template-columns: 1fr; }
   .key-inner { position: static; max-height: none; overflow: visible; }

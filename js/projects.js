@@ -197,10 +197,10 @@ window.PROJECTS = [
         ],
         images: [
           { src: "site-flood-1953.jpg", caption: "Military rescue on our site during the 1953 great flood" },
-          { src: "site-plan-key.jpg", caption: "Site plan and key, with the national plan and the sun path and wind diagrams for the site" },
+          { src: "site-plan-key.jpg", caption: "Site plan and key, with the national plan and the sun path and wind diagrams for the site", tall: true },
+          { src: "site-island.jpg", caption: "The Isle of Sheppey: the site, its towns and the island's three prisons" },
           { src: "site-plan-hand.jpg", caption: "Site plan hand drawn at 1:2500" },
           { src: "site-sketches.jpg", caption: "Site section, geology and ecology sketches, with photographs of the saltmarsh" },
-          { src: "site-island.jpg", caption: "The Isle of Sheppey: the site, its towns and the island's three prisons" },
           { src: "site-topography.jpg", caption: "Topography: the bridge elevation, geology and flood bank of the Swale in one section", wide: true },
           { src: "site-salinity-map.jpg", caption: "Salinity readings map: the six test locations across the site, numbered 1 to 6. The electrodes from each location are shown in F.09", wide: true },
           { src: "site-salinity-test.jpg", caption: "How the readings were made: the borehole device digs a well at each location, where copper and zinc electrodes corrode in the groundwater to produce the results in F.09" },
@@ -209,12 +209,20 @@ window.PROJECTS = [
       },
       {
         title: "Process",
+        description: [
+          "Studying plants ran through the whole project. Most crops are harmed by salt, so we researched which could grow in saline soil, gathering salt tolerance and sun data for the fourteen crops planted on the roof allotments, from samphire and sea lavender to potatoes and tomatoes. Each crop is watered with different concentrations of seawater, aiming to raise its tolerance over generations of seeds, following the Dutch salty potato farm of Mark van Rijsselberghe.",
+          "Sunlight studies decided where each crop grows: the stepped roofscape shades each module differently, so the allotments were planted for the winter solstice, the most extreme case. Each plant was hand-drawn and digitised, and the planting follows regenerative principles: companion planting, crop rotation, soil shading and wild flowers for bees."
+        ],
         images: [
+          { src: "plant-digital-tests.jpg", caption: "Iteration 1, digital tests for planting: winter solstice sunlight simulation plus an isovist of public views gives the initial planting strategy, with shade crops in shaded areas and aromatics and wildflowers in public view", wide: true },
+          { src: "plant-sunlight.jpg", caption: "Planting by sunlight: direct daylight hours at the winter solstice across the roof allotments, and the crops placed to suit them", wide: true },
+          { src: "plant-catalogue.jpg", caption: "Plant catalogue: each crop hand-drawn in plan and elevation, with its salinity tolerance (dS/m) and sun condition. Seawater is about 55 dS/m", wide: true },
+          { src: "plant-regeneration.jpg", caption: "Regenerative planting strategies on the roof allotments: 1 companion planting, 2 crop rotation, 3 soil shading, 4 biodiversity", wide: true },
           { src: "process-allotment.jpg", caption: "Iteration 1: resolved allotment design, 1:50 model" },
           { src: "process-down-to-earth.jpg", caption: "Iteration 2: down to earth, bringing the volumes down to the site" },
           { src: "process-copperscape.jpg", caption: "Copperscape testbed: roof forms drawn from a corrosion map of the site" },
           { src: "process-roof-cast.jpg", caption: "Conceptual plaster model of roof forms extracted from the copper height map" },
-          { src: "process-iteration-2.jpg", caption: "Iteration 2 outcome" },
+          { src: "process-iteration-2.jpg", caption: "Iteration 2 outcome", wide: true },
           { src: "process-traversability.jpg", caption: "Building as allotment: sketch model" },
           { src: "process-sketch.jpg", caption: "North and south: sketch of the exposed south side" },
           { src: "process-core.jpg", caption: "Model process: casting the core in plaster" },
