@@ -86,6 +86,8 @@
       path.setAttribute("d", d);
     });
   }
+  // The menu at the top of every inner page gets the same loops as the projects list.
+  document.querySelectorAll(".mh-nav a").forEach((a, i) => a.insertAdjacentHTML("beforeend", penLoop(i)));
   fitLoops();
   addEventListener("resize", fitLoops);
   if (document.fonts) document.fonts.ready.then(fitLoops);

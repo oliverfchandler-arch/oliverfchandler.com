@@ -185,7 +185,7 @@ h1, h2, h3, p { margin: 0; }
 .home-nav { font-weight: 400; letter-spacing: 0; }
 
 /* Technical-pen loop drawn round a link on hover (home page links, projects list) */
-.home-nav a, .deck-list a { position: relative; display: inline-block; }
+.home-nav a, .deck-list a, .mh-nav a { position: relative; display: inline-block; }
 .pencil {
   position: absolute;
   left: -0.6em; top: -0.45em;
