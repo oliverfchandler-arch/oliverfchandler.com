@@ -29,6 +29,31 @@ window.SITE = {
     { title: "Assistant Photographer", place: "Fast2Foto", text: "Before starting my degree, I worked with a wide range of clients, from individual headshots to large corporate events, which taught me teamwork and communication." }
   ],
 
+  // Writing: listed at the end of the Projects page list; hovering "Writing" opens it.
+  // A finished piece links to its PDF in site/writing/; `wip: true` shows a
+  // "Work in progress" screen instead.
+  writingKind: "dissertation & essays",
+  writing: [
+    {
+      title: "How did Spatial Practice Migrate?",
+      subtitle: "Mahogany Hall, Dreamland Café, and the Spatial Logic of Jazz Migration from New Orleans to Chicago",
+      kind: "dissertation, 2026",
+      pdf: "writing/oliver-chandler-dissertation-how-did-spatial-practice-migrate.pdf"
+    },
+    {
+      title: "The Use of Glass in Hospitals as an Understanding of Ideology",
+      subtitle: "St Thomas’ Hospital, London",
+      kind: "essay, 2024",
+      pdf: "writing/oliver-chandler-essay-glass-in-hospitals-st-thomas.pdf"
+    },
+    {
+      title: "Façade and Flesh: Listing as a Political Tool",
+      subtitle: "How does heritage listing operate as a political tool in the selective preservation of value and the displacement of social life at Smithfield Market?",
+      kind: "essay, work in progress",
+      wip: true
+    }
+  ],
+
   email: "oliverfchandler@icloud.com",
 
   // Social links for the Contact page, for example:

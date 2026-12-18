@@ -20,19 +20,19 @@ window.PROJECTS = [
   {
     slug: "activated-thresholds",
     title: "Activated Thresholds",
-    subtitle: "A jazz venue and musicians' housing",
+    subtitle: "An easy listening venue and musicians' housing, inspired by jazz",
     year: "2026",
     location: "Rue du Lac, Ixelles, Brussels",
-    type: "Jazz venue with accommodation for touring musicians",
-    kind: "jazz venue & musician accommodation",          // short summary shown in the projects list
+    type: "Easy listening venue with accommodation for touring musicians, inspired by jazz",
+    kind: "easy listening venue & musician accommodation",          // short summary shown in the projects list
     stage: "MSci Year 3, Studio 3C",
     collaborators: "",
     tools: "",
     cover: "render-seating.jpg",
     description: [
-      "Activated Thresholds investigates how Mahogany Hall's architecture in Storyville staged porous boundaries between front-of-house spectacle and back-of-house intimacy, with thresholds constantly redrawn by the movements and performances of musicians.",
+      "Activated Thresholds takes its ideas from jazz, culturally and symbolically, rather than setting out to be a jazz project. It investigates how Mahogany Hall's architecture in Storyville staged porous boundaries between front-of-house spectacle and back-of-house intimacy, with thresholds constantly redrawn by the movements and performances of musicians.",
       "It also studies how early jazz publishing used symbols, colour and composition to frame how jazz spaces, performers and audiences were seen, treating print as another place where thresholds of access and perception were designed.",
-      "These findings shape a jazz venue in Brussels, opposite Clas Grüner Sterner's Art Nouveau studio, with on-site accommodation for touring musicians. A central stage, a surrounding stair atrium and layered apartments act as adjustable thresholds, so that degrees of privacy and exposure are recalibrated by live music over time."
+      "These findings shape an easy listening venue in Brussels, opposite Clas Grüner Sterner's Art Nouveau studio, with on-site accommodation for touring musicians. A central stage, a surrounding stair atrium and layered apartments act as adjustable thresholds, so that degrees of privacy and exposure are recalibrated by live music over time."
     ],
     sections: [
       {
@@ -55,11 +55,11 @@ window.PROJECTS = [
           { src: "render-entrance.jpg", caption: "Entrance" },
           { src: "render-seating.jpg", caption: "View from the audience seating", wide: true },
           { src: "render-dance-floor.jpg", caption: "View from the dance floor" },
-          { src: "render-stage.jpg", caption: "Stage" },
           { src: "render-bar.jpg", caption: "Bar" },
+          { src: "render-stage.jpg", caption: "Stage", wide: true },
           { src: "render-threshold.jpg", caption: "At the threshold" },
-          { src: "render-practice-room.jpg", caption: "Musician's practice room" },
-          { src: "render-living.jpg", caption: "Living quarters" }
+          { src: "render-living.jpg", caption: "Living quarters" },
+          { src: "render-practice-room.jpg", caption: "Musician's practice room", wide: true }
         ]
       },
       {
@@ -82,6 +82,13 @@ window.PROJECTS = [
       {
         title: "Process",
         images: [
+          { src: "history-storyville.jpg", caption: "Storyville: a brief history of jazz clubs, with a historic block-by-block map of the district", wide: true },
+          { src: "history-great-migration.jpg", caption: "The Great Migration: jazz's journey from New Orleans to Chicago, on an Illinois Central Railroad map from 1900", wide: true },
+          { src: "history-mahogany-hall.jpg", caption: "Mahogany Hall, Storyville: the significance of the musician and of the architecture, with photographs by E. J. Bellocq", wide: true },
+          { src: "history-chicago-defender.jpg", caption: "The Chicago Defender: newspaper publishing and its significance to the development of jazz", wide: true },
+          { src: "history-jazz-publishing.jpg", caption: "Jazz publishing: the symbolism and emotion of early publications", wide: true },
+          { src: "history-jazz-journal.jpg", caption: "Jazz Journal: an archive of seven issues from its inaugural year (1948)", wide: true },
+          { src: "process-picture-catalogue.jpg", caption: "Framed picture catalogue: the ten pictures on the venue walls, from Storyville musicians such as Tony Jackson, Sidney Bechet, Jelly Roll Morton and Buddy Bolden to a promotional map of Storyville and an extract from the Chicago Defender", wide: true },
           { src: "process-concept.jpg", caption: "Visualising parameters: concept render" },
           { src: "process-venue-1.jpg", caption: "Ground floor venue, render iteration 1" },
           { src: "process-instrument.jpg", caption: "Beyond sound: the building as instrument" },

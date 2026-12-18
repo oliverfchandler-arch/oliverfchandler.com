@@ -116,6 +116,7 @@
     if (list) {
       list.innerHTML = PROJECTS.map((p, i) => `
         <li><a href="${projectUrl(p)}" data-i="${i}">${esc(p.title)}${penLoop(i)}</a>${p.kind ? ` <span class="deck-kind">(${esc(p.kind)})</span>` : ""}</li>`).join("");
+      renderWriting(list, N);
       fitLoops();
       list.addEventListener("mouseover", (e) => {
         const a = e.target.closest("a[data-i]");
@@ -193,6 +194,72 @@
     });
 
     layout();
+  }
+
+
+  /* ---------- Projects page: Writing, at the end of the list ---------- */
+
+  // "Writing" opens on hover (or a tap / click) to show each piece: a finished
+  // one opens its PDF, one still in progress shows a "Work in progress" screen.
+  function renderWriting(list, n) {
+    const items = [].concat(SITE.writing || []).filter((w) => w && w.title);
+    if (!items.length) return;
+    list.insertAdjacentHTML("beforeend", `
+        <li class="writing">
+          <button class="writing-toggle" type="button" aria-expanded="false" aria-controls="writing-list">Writing${penLoop(n)}</button>${SITE.writingKind ? ` <span class="deck-kind">(${esc(SITE.writingKind)})</span>` : ""}
+          <div class="writing-drawer">
+            <ol class="writing-list" id="writing-list">${items.map((w, i) => `
+              <li><a href="${w.wip || !w.pdf ? "#" : esc(w.pdf)}"${w.wip || !w.pdf ? ` data-wip="${i}"` : ` target="_blank" rel="noopener"`}>${esc(w.title)}${penLoop(n + 1 + i)}</a>${w.kind ? ` <span class="deck-kind">(${esc(w.kind)})</span>` : ""}</li>`).join("")}
+            </ol>
+          </div>
+        </li>`);
+
+    const li = list.querySelector(".writing");
+    const toggle = li.querySelector(".writing-toggle");
+    const set = (open) => {
+      li.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+    const hover = matchMedia("(hover: hover)").matches;
+    toggle.addEventListener("click", (e) => {
+      // With a mouse the hover has already opened it: a click shouldn't shut it again.
+      // (Keyboard presses have detail 0, so Enter / Space still toggle.)
+      if (hover && e.detail) return set(true);
+      set(!li.classList.contains("is-open"));
+    });
+    // Hover opens it on devices with a mouse; leaving closes it again.
+    if (hover) {
+      li.addEventListener("mouseenter", () => set(true));
+      li.addEventListener("mouseleave", () => { if (!li.contains(document.activeElement)) set(false); });
+    }
+    li.addEventListener("focusout", (e) => { if (!li.contains(e.relatedTarget)) set(false); });
+    // The pen loops round the pieces need their real size once the drawer has opened.
+    li.querySelector(".writing-drawer").addEventListener("transitionend", fitLoops);
+
+    // Work in progress screen.
+    const dlg = document.createElement("dialog");
+    dlg.className = "wip";
+    dlg.setAttribute("aria-labelledby", "wip-title");
+    dlg.innerHTML = `
+      <div class="wip-sheet">
+        <p class="wip-band mono"><span>Work in progress</span></p>
+        <h2 id="wip-title" class="wip-title"></h2>
+        <p class="wip-sub"></p>
+        <p class="wip-note">This piece is still being written. Please check back soon.</p>
+        <button class="wip-close mono" type="button">Close ✕</button>
+      </div>`;
+    document.body.appendChild(dlg);
+    dlg.querySelector(".wip-close").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    li.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-wip]");
+      if (!a) return;
+      e.preventDefault();
+      const w = items[Number(a.dataset.wip)];
+      dlg.querySelector(".wip-title").textContent = w.title;
+      dlg.querySelector(".wip-sub").textContent = w.subtitle || "";
+      dlg.showModal();
+    });
   }
 
 
